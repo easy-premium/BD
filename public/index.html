@@ -716,36 +716,69 @@
             transition: transform 0.3s;
         }
 
+        /* ================== নতুন ব্যানার স্লাইডার স্টাইল ================== */
         .hero {
-            text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(rgba(10, 10, 26, 0.9), rgba(10, 10, 26, 0.9)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            position: relative;
+            width: 100%;
+            height: 350px; /* ব্যানারের উচ্চতা */
+            overflow: hidden;
+            background: #0a0a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             background-size: cover;
             background-position: center;
-            min-height: 250px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            background-repeat: no-repeat;
+        }
+        .hero-slide.active {
+            opacity: 1;
+        }
+        .hero-slide img {
             width: 100%;
-            border-top: none !important;
+            height: 100%;
+            object-fit: cover; /* ছবি সুন্দরভাবে ফিট হবে */
         }
-        .hero h1 {
-            font-size: 2rem;
-            margin-bottom: 15px;
+        /* ছবি লোড না হলে ব্যাকগ্রাউন্ড গ্রেডিয়েন্ট */
+        .hero-slide.fallback {
+            background: linear-gradient(135deg, #1a1a3a 0%, #0a0a1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-slide.fallback h2 {
             color: #ff9800;
-            line-height: 1.3;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            padding: 0 15px;
+            font-size: 2rem;
+            text-align: center;
+            padding: 20px;
         }
-        .hero p {
-            font-size: 1rem;
-            max-width: 800px;
-            margin: 0 auto;
-            color: #ddd;
-            line-height: 1.6;
-            padding: 0 15px;
+
+        /* মোবাইলের জন্য ব্যানারের উচ্চতা কমানো */
+        @media (max-width: 768px) {
+            .hero {
+                height: 250px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero {
+                height: 200px;
+            }
         }
 
         .platforms-section {
@@ -1200,17 +1233,17 @@
                 font-size: 0.9rem;
             }
             .platforms-section {
-                padding: 20px 10px; /* সেকশনের প্যাডিং কমানো হয়েছে */
+                padding: 20px 10px; /* সেকশনের প্যাডিং কমানো হয়েছে */
             }
             .platforms-grid {
                 grid-template-columns: repeat(2, 1fr); /* ২টি কলাম */
-                gap: 10px; /* গ্রিড গ্যাপ কমানো হয়েছে */
+                gap: 10px; /* গ্রিড গ্যাপ কমানো হয়েছে */
             }
             .platform-header {
-                padding: 10px; /* কার্ডের ভেতরের প্যাডিং কমানো হয়েছে */
+                padding: 10px; /* কার্ডের ভেতরের প্যাডিং কমানো হয়েছে */
             }
             .platform-icon {
-                height: 10rem; /* মোবাইলে ইমেজের উচ্চতা ২০rem থেকে ১০rem করা হয়েছে যাতে ফাঁকা না লাগে */
+                height: 10rem; /* মোবাইলে ইমেজের উচ্চতা ২০rem থেকে ১০rem করা হয়েছে যাতে ফাঁকা না লাগে */
                 margin-bottom: 5px;
             }
             .platform-name {
@@ -1218,7 +1251,7 @@
             }
             .platform-price {
                 padding: 10px;
-                margin-top: 0; /* নিচের ফাঁকা জায়গা রিমুভ করার জন্য */
+                margin-top: 0; /* নিচের ফাঁকা জায়গা রিমুভ করার জন্য */
             }
             .price {
                 font-size: 1.2rem;
@@ -1349,10 +1382,14 @@
         </div>
     </div>
 
-    <!-- Hero Section -->
+    <!-- ================== নতুন হিরো স্লাইডার সেকশন ================== -->
     <section class="hero">
-        <h1>মোবাইল সার্ভিসিং ও এক্সেসরি</h1>
-        <p>সব ধরনের মোবাইল রিপেয়ার করা হয় ডিসপ্লে ব্যাটারি মাদারবোর্ড 🔹 অরিজিনাল ও উন্নত মানের এক্সেসরিজ পাইকারি ও খুচরা বিক্রয় 🔹 যেকোনো ফোনের লক ও FRP আনলক করা হয় </p>
+        <div class="hero-slider" id="heroSlider">
+            <!-- স্লাইডগুলো জাভাস্ক্রিপ্ট দিয়ে তৈরি হবে -->
+            <div class="hero-slide active fallback">
+                <h2>মোবাইল সার্ভিসিং ও এক্সেসরি</h2>
+            </div>
+        </div>
     </section>
 
     <!-- Platforms Section -->
@@ -1388,6 +1425,99 @@
     <script>
         // ================== 🔥 নতুন JSON ডেটা সোর্স ==================
         const JSON_DATA_URL = 'https://www.easy-premium.com/produx.json';
+
+        // ================== নতুন ব্যানার ইমেজ স্লাইডার লজিক ==================
+        const bannerImageUrls = [
+            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image1.txt',
+            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image2.txt',
+            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image3.txt', // আপনার দেওয়া লিংক
+            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image4.txt.txt', // আপনার দেওয়া লিংক
+            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image5.txt'
+        ];
+
+        let currentSlide = 0;
+        let slideInterval;
+
+        // টেক্সট ফাইল থেকে Base64 ডেটা নিয়ে সরাসরি ইমেজ সোর্স তৈরি
+        async function loadBannerImages() {
+            const heroSlider = document.getElementById('heroSlider');
+            // প্রাথমিক ফলব্যাক স্লাইড মুছে ফেলা
+            heroSlider.innerHTML = ''; 
+
+            for (let i = 0; i < bannerImageUrls.length; i++) {
+                const url = bannerImageUrls[i];
+                
+                // প্রতিটি ছবির জন্য একটি স্লাইড ডিভ তৈরি
+                const slide = document.createElement('div');
+                slide.className = `hero-slide ${i === 0 ? 'active' : ''}`;
+                heroSlider.appendChild(slide);
+
+                // ইমেজ ট্যাগ তৈরি
+                const img = document.createElement('img');
+                img.alt = `Banner ${i + 1}`;
+                img.style.width = '100%';
+                img.style.height = '100%';
+                img.style.objectFit = 'cover';
+                slide.appendChild(img);
+
+                // টেক্সট ফাইল থেকে ডেটা লোড করা
+                try {
+                    const res = await fetch(url, { cache: 'force-cache' });
+                    if (res.ok) {
+                        const txt = (await res.text()).trim();
+                        if (txt) {
+                            // Base64 ডেটা থেকে ইমেজ সোর্স তৈরি
+                            let src;
+                            if (txt.startsWith('data:')) {
+                                src = txt;
+                            } else if (/^https?:\/\//i.test(txt)) {
+                                src = txt;
+                            } else if (txt.startsWith('/9j/')) {
+                                src = 'data:image/jpeg;base64,' + txt;
+                            } else if (txt.startsWith('iVBOR')) {
+                                src = 'data:image/png;base64,' + txt;
+                            } else if (txt.startsWith('R0lGOD')) {
+                                src = 'data:image/gif;base64,' + txt;
+                            } else if (txt.startsWith('UklGR')) {
+                                src = 'data:image/webp;base64,' + txt;
+                            } else {
+                                src = 'data:image/jpeg;base64,' + txt;
+                            }
+                            img.src = src;
+                        } else {
+                            throw new Error('ফাইল খালি');
+                        }
+                    } else {
+                        throw new Error('লোড ব্যর্থ');
+                    }
+                } catch (e) {
+                    // ইমেজ লোড না হলে ফলব্যাক
+                    slide.classList.add('fallback');
+                    const h2 = document.createElement('h2');
+                    h2.textContent = 'মোবাইল সার্ভিসিং ও এক্সেসরি';
+                    slide.innerHTML = '';
+                    slide.appendChild(h2);
+                }
+            }
+            
+            // স্লাইডার চালু করা
+            startSlider();
+        }
+
+        function startSlider() {
+            const slides = document.querySelectorAll('.hero-slide');
+            if (slides.length <= 1) return;
+
+            // প্রতি ৩ সেকেন্ড পর পর স্লাইড পরিবর্তন
+            slideInterval = setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 3000);
+        }
+
+        // পেজ লোড হলে ব্যানার লোড শুরু করা
+        document.addEventListener('DOMContentLoaded', loadBannerImages);
 
         // ================== কুকি চেক ==================
         function checkCookieConsent() {
@@ -1643,7 +1773,7 @@
         const drawerOverlay = document.getElementById('drawerOverlay');
         const closeDrawerBtn = document.getElementById('closeDrawerBtn');
 
-        // পেজ লোড হওয়া মাত্রই একটি হিস্ট্রি স্টেট পুশ করা হচ্ছে যাতে ব্যাক বাটন কাজ না করে
+        // পেজ লোড হওয়া মাত্রই একটি হিস্ট্রি স্টেট পুশ করা হচ্ছে যাতে ব্যাক বাটন কাজ না করে
         history.pushState({ page: 1 }, "", location.href);
 
         // ব্যাক বাটন প্রেস করলে যা হবে
@@ -1651,7 +1781,7 @@
             // আবার স্টেট পুশ করে ইউজারকে পেজে আটকে রাখা হবে (ব্যাক করা নিষিদ্ধ)
             history.pushState({ page: 1 }, "", location.href);
             
-            // যদি ড্রয়ার খোলা থাকে, তবে ব্যাক বাটনে শুধু ড্রয়ারটি বন্ধ হবে
+            // যদি ড্রয়ার খোলা থাকে, তবে ব্যাক বাটনে শুধু ড্রয়ারটি বন্ধ হবে
             if (sideDrawer.classList.contains('active')) {
                 sideDrawer.classList.remove('active');
                 drawerOverlay.classList.remove('active');
