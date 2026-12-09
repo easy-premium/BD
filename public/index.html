@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>Mobile Servicing and Accessories Shop - Easy Premium</title>
-    <meta name="description" content="গাইবান্ধার বিশ্বস্ত মোবাইল সার্ভিসিং এবং এক্সেসরিজ শপ। মোবাইল রিপেয়ার, ডিসপ্লে পরিবর্তন, চার্জার, হেডফোন, কাভার ও পাওয়ার ব্যাংকসহ সব ধরনের অরিজিনাল এক্সেসরিজ পাওয়া যায়।">
-    <meta name="keywords" content="মোবাইল সার্ভিসিং, মোবাইল রিপেয়ার, মোবাইল এক্সেসরিজ, চার্জার, হেডফোন, মোবাইল কাভার, পাওয়ার ব্যাংক, Gaibandha mobile shop, Easy Premium">
+    <meta name="description" content="গাইবান্ধার বিশ্বস্ত মোবাইল সার্ভিসিং এবং এক্সেসরিজ শপ। মোবাইল রিপেয়ার, ডিসপ্লে পরিবর্তন, চার্জার, হেডফোন, কাভার ও পাওয়ার ব্যাংকসহ সব ধরনের অরিজিনাল এক্সেসরিজ পাওয়া যায়।">
+    <meta name="keywords" content="মোবাইল সার্ভিসিং, মোবাইল রিপেয়ার, মোবাইল এক্সেসরিজ, চার্জার, হেডফোন, মোবাইল কাভার, পাওয়ার ব্যাংক, Gaibandha mobile shop, Easy Premium">
     <meta name="author" content="Easy Premium">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.easy-premium.com">
 
     <!-- OPEN GRAPH TAGS FOR SOCIAL MEDIA -->
     <meta property="og:title" content="Mobile Servicing and Accessories Shop - Easy Premium">
-    <meta property="og:description" content="গাইবান্ধার বিশ্বস্ত মোবাইল সার্ভিসিং এবং এক্সেসরিজ শপ। মোবাইল রিপেয়ার ও অরিজিনাল এক্সেসরিজ।">
+    <meta property="og:description" content="গাইবান্ধার বিশ্বস্ত মোবাইল সার্ভিসিং এবং এক্সেসরিজ শপ। মোবাইল রিপেয়ার ও অরিজিনাল এক্সেসরিজ।">
     <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/8701/8701941.png">
     <meta property="og:url" content="https://www.easy-premium.com">
     <meta property="og:type" content="website">
@@ -1430,15 +1430,15 @@
         const bannerImageUrls = [
             'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image1.txt',
             'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image2.txt',
-            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image3.txt', // আপনার দেওয়া লিংক
-            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image4.txt.txt', // আপনার দেওয়া লিংক
+            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image3.txt', // আপনার দেওয়া লিংক
+            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image4.txt.txt', // আপনার দেওয়া লিংক
             'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image5.txt'
         ];
 
         let currentSlide = 0;
         let slideInterval;
 
-        // টেক্সট ফাইল থেকে Base64 ডেটা নিয়ে সরাসরি ইমেজ সোর্স তৈরি
+        // টেক্সট ফাইল থেকে Base64 ডেটা নিয়ে সরাসরি ইমেজ সোর্স তৈরি
         async function loadBannerImages() {
             const heroSlider = document.getElementById('heroSlider');
             // প্রাথমিক ফলব্যাক স্লাইড মুছে ফেলা
@@ -1809,139 +1809,7 @@
         });
     </script>
 
-    <!-- ================== সিকিউরিটি স্ক্রিপ্ট ================== -->
-    <script>
-        (function() {
-            'use strict';
-
-            const CONFIG = {
-                SESSION_TIMEOUT: 30 * 60 * 1000,
-                MAX_ATTEMPTS: 5,
-                RATE_LIMIT_WINDOW: 15 * 60 * 1000,
-                ALERT_ON_DEVTOOLS: false,
-                ENABLE_ACTIVITY_LOG: false,
-                ENFORCE_HTTPS: true,
-                REDIRECT_URL: 'https://www.easy-premium.com/privacy-refund-policy-terms-of-service'
-            };
-
-            if (CONFIG.ENFORCE_HTTPS && location.protocol !== 'https:' && location.hostname !== 'localhost' && !location
-                .hostname.includes('127.0.0.1')) {
-                location.replace('https://' + location.host + location.pathname + location.search);
-            }
-
-            if (self !== top) {
-                try { top.location.href = self.location.href; } catch (e) { document.body.innerHTML =
-                        '<h1 style="color:red;text-align:center;padding:50px;">Access Denied</h1>'; throw new Error(
-                        'Clickjacking protection'); }
-            }
-
-            let devToolsOpened = false;
-
-            function detectDevTools() {
-                const start = performance.now();
-                debugger;
-                const end = performance.now();
-                if (end - start > 100 && !devToolsOpened) {
-                    devToolsOpened = true;
-                    window.location.href = CONFIG.REDIRECT_URL;
-                }
-                return false;
-            }
-            setInterval(detectDevTools, 1000);
-            setTimeout(detectDevTools, 500);
-
-            window._rateLimitStore = window._rateLimitStore || { attempts: {}, blockUntil: {} };
-            window.checkRateLimit = function(action, userId = 'anonymous') {
-                const key = `${action}_${userId}`;
-                const now = Date.now();
-                if (window._rateLimitStore.blockUntil[key] && window._rateLimitStore.blockUntil[key] > now) {
-                    const remaining = Math.ceil((window._rateLimitStore.blockUntil[key] - now) / 1000 / 60);
-                    return { allowed: false, message: `অনেক চেষ্টা করেছেন। ${remaining} মিনিট পরে আবার চেষ্টা করুন।` };
-                }
-                if (!window._rateLimitStore.attempts[key]) window._rateLimitStore.attempts[key] = [];
-                window._rateLimitStore.attempts[key] = window._rateLimitStore.attempts[key].filter(t => t > now - CONFIG
-                    .RATE_LIMIT_WINDOW);
-                if (window._rateLimitStore.attempts[key].length >= CONFIG.MAX_ATTEMPTS) {
-                    window._rateLimitStore.blockUntil[key] = now + CONFIG.RATE_LIMIT_WINDOW;
-                    return { allowed: false, message: 'অনেক চেষ্টা করেছেন। ১৫ মিনিট পরে আবার চেষ্টা করুন।' };
-                }
-                window._rateLimitStore.attempts[key].push(now);
-                return { allowed: true };
-            };
-
-            let sessionTimer;
-
-            function resetSessionTimer() {
-                if (sessionTimer) clearTimeout(sessionTimer);
-                sessionTimer = setTimeout(() => {
-                    alert('আপনি দীর্ঘ সময় ধরে সক্রিয় নন। পৃষ্ঠা রিফ্রেশ করা হচ্ছে।');
-                    location.reload();
-                }, CONFIG.SESSION_TIMEOUT);
-            }
-            ['click', 'keypress', 'scroll', 'mousemove', 'touchstart'].forEach(event => document.addEventListener(event,
-                resetSessionTimer, { passive: true }));
-
-            function sanitizeInput(input) {
-                if (typeof input !== 'string') return input;
-                return input.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-                    .replace(/'/g, '&#x27;').replace(/\//g, '&#x2F;').replace(/\\/g, '&#x5C;').replace(/`/g, '&#96;')
-                    .replace(/=/g, '&#61;');
-            }
-
-            function setupFormProtection() {
-                document.querySelectorAll('form').forEach(form => {
-                    if (form._protected) return;
-                    form._protected = true;
-                    form.addEventListener('submit', function() {
-                        this.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], textarea')
-                            .forEach(input => {
-                                if (input.value && typeof input.value === 'string' && /[<>"'`=]/.test(input
-                                    .value)) console.warn(
-                                    'সতর্কতা: ইনপুটে বিপজ্জনক ক্যারেক্টার পাওয়া গেছে');
-                            });
-                    }, true);
-                });
-            }
-            const formObserver = new MutationObserver(() => setupFormProtection());
-            formObserver.observe(document.body, { childList: true, subtree: true });
-
-            const originalSetItem = localStorage.setItem,
-                originalGetItem = localStorage.getItem;
-            const sensitiveKeys = ['user', 'session', 'token', 'auth'];
-            localStorage.setItem = function(key, value) {
-                if (sensitiveKeys.some(k => key.toLowerCase().includes(k))) {
-                    try { const encoded = btoa(encodeURIComponent(value)); return originalSetItem.call(this,
-                            `_sec_${key}`, encoded); } catch (e) { console.warn('LocalStorage encoding error'); }
-                }
-                return originalSetItem.call(this, key, value);
-            };
-            localStorage.getItem = function(key) {
-                if (sensitiveKeys.some(k => key.toLowerCase().includes(k))) {
-                    try { const encoded = originalGetItem.call(this, `_sec_${key}`); if (encoded) return decodeURIComponent(
-                            atob(encoded)); } catch (e) { console.warn('LocalStorage decoding error'); }
-                }
-                return originalGetItem.call(this, key);
-            };
-
-            document.addEventListener('keydown', function(e) {
-                if (e.ctrlKey && e.keyCode === 85) { e.preventDefault(); return false; }
-                if (e.ctrlKey && e.keyCode === 83) { e.preventDefault(); return false; }
-                if (e.ctrlKey && e.shiftKey && e.keyCode === 73) { e.preventDefault(); return false; }
-                if (e.keyCode === 123) { e.preventDefault(); return false; }
-            });
-
-            document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
-            document.addEventListener('mousedown', function(e) { if (e.button === 2) { e.preventDefault(); return false; } });
-            document.addEventListener('touchstart', function(e) {
-                let touchTimer;
-                const handleTouchEnd = function() { clearTimeout(touchTimer);
-                    document.removeEventListener('touchend', handleTouchEnd); };
-                if (e.touches.length === 1) { touchTimer = setTimeout(() => e.preventDefault(), 500);
-                    document.addEventListener('touchend', handleTouchEnd, { once: true }); }
-            }, { passive: false });
-
-            console.log('%c🔒 Easy Premium - উন্নত নিরাপত্তা সক্রিয়', 'color: #4caf50; font-size: 14px; font-weight: bold;');
-        })();
-    </script>
+    <!-- ================== সিকিউরিটি স্ক্রিপ্ট (ডেভেলপার মোড / লোকাল হোস্ট বন্ধ করা হয়েছে) ================== -->
+    <!-- এই অংশটি সম্পূর্ণ সরানো হয়েছে — কোনো DevTools ডিটেকশন, রাইট-ক্লিক ব্লক, keydown ব্লক, session timeout, localhost/https redirect নেই -->
 </body>
 </html>
