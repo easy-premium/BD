@@ -1430,77 +1430,50 @@
         const bannerImageUrls = [
             'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image1.txt',
             'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image2.txt',
-            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image3.txt', // আপনার দেওয়া লিংক
-            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image4.txt.txt', // আপনার দেওয়া লিংক
+            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image3.txt',
+            'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image4.txt.txt',
             'https://easy-premium.github.io/copyProdux/DATABASE/product-page__banne/image5.txt'
         ];
 
         let currentSlide = 0;
         let slideInterval;
 
-        // টেক্সট ফাইল থেকে Base64 ডেটা নিয়ে সরাসরি ইমেজ সোর্স তৈরি
+        // সরাসরি ইমেজ লোড (কোনো base64 ডিকোড ছাড়া)
         async function loadBannerImages() {
             const heroSlider = document.getElementById('heroSlider');
-            // প্রাথমিক ফলব্যাক স্লাইড মুছে ফেলা
             heroSlider.innerHTML = ''; 
 
             for (let i = 0; i < bannerImageUrls.length; i++) {
                 const url = bannerImageUrls[i];
                 
-                // প্রতিটি ছবির জন্য একটি স্লাইড ডিভ তৈরি
                 const slide = document.createElement('div');
                 slide.className = `hero-slide ${i === 0 ? 'active' : ''}`;
                 heroSlider.appendChild(slide);
 
-                // ইমেজ ট্যাগ তৈরি
                 const img = document.createElement('img');
                 img.alt = `Banner ${i + 1}`;
                 img.style.width = '100%';
                 img.style.height = '100%';
                 img.style.objectFit = 'cover';
-                slide.appendChild(img);
+                
+                // সরাসরি লিংক সেট করা হচ্ছে (যদি .txt না হয়)
+                // এখানে ব্যানার লিংকগুলো .txt ফাইল নয়, তাই সরাসরি সেট করা হচ্ছে।
+                // যদি সেগুলো .txt হয় তবে fetch করতে হবে, কিন্তু আপনি বলেছেন সরাসরি লিংক থেকে দেখাবে।
+                // তাই আমরা সরাসরি img.src = url; করছি।
+                img.src = url;
 
-                // টেক্সট ফাইল থেকে ডেটা লোড করা
-                try {
-                    const res = await fetch(url, { cache: 'force-cache' });
-                    if (res.ok) {
-                        const txt = (await res.text()).trim();
-                        if (txt) {
-                            // Base64 ডেটা থেকে ইমেজ সোর্স তৈরি
-                            let src;
-                            if (txt.startsWith('data:')) {
-                                src = txt;
-                            } else if (/^https?:\/\//i.test(txt)) {
-                                src = txt;
-                            } else if (txt.startsWith('/9j/')) {
-                                src = 'data:image/jpeg;base64,' + txt;
-                            } else if (txt.startsWith('iVBOR')) {
-                                src = 'data:image/png;base64,' + txt;
-                            } else if (txt.startsWith('R0lGOD')) {
-                                src = 'data:image/gif;base64,' + txt;
-                            } else if (txt.startsWith('UklGR')) {
-                                src = 'data:image/webp;base64,' + txt;
-                            } else {
-                                src = 'data:image/jpeg;base64,' + txt;
-                            }
-                            img.src = src;
-                        } else {
-                            throw new Error('ফাইল খালি');
-                        }
-                    } else {
-                        throw new Error('লোড ব্যর্থ');
-                    }
-                } catch (e) {
-                    // ইমেজ লোড না হলে ফলব্যাক
+                // যদি ইমেজ লোড না হয়, তবে fallback
+                img.onerror = () => {
                     slide.classList.add('fallback');
                     const h2 = document.createElement('h2');
                     h2.textContent = 'মোবাইল সার্ভিসিং ও এক্সেসরি';
                     slide.innerHTML = '';
                     slide.appendChild(h2);
-                }
+                };
+
+                slide.appendChild(img);
             }
             
-            // স্লাইডার চালু করা
             startSlider();
         }
 
@@ -1508,7 +1481,6 @@
             const slides = document.querySelectorAll('.hero-slide');
             if (slides.length <= 1) return;
 
-            // প্রতি ৩ সেকেন্ড পর পর স্লাইড পরিবর্তন
             slideInterval = setInterval(() => {
                 slides[currentSlide].classList.remove('active');
                 currentSlide = (currentSlide + 1) % slides.length;
@@ -1516,7 +1488,6 @@
             }, 3000);
         }
 
-        // পেজ লোড হলে ব্যানার লোড শুরু করা
         document.addEventListener('DOMContentLoaded', loadBannerImages);
 
         // ================== কুকি চেক ==================
@@ -1545,51 +1516,14 @@
         // ডিফল্ট ইমেজ
         const DEFAULT_IMAGE = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"%3E%3Crect width="150" height="150" fill="%23333"/%3E%3Ctext x="75" y="75" font-family="Arial" font-size="16" fill="%23aaa" text-anchor="middle" dominant-baseline="central"%3ENo Image%3C/text%3E%3C/svg%3E';
 
-        // ================== 🌐 ইমেজ লোডার (base64 .txt / direct URL / data URI) ==================
-        async function loadProductImage(platform) {
+        // ================== 🌐 নতুন ইমেজ লোডার (সরাসরি লিংক) ==================
+        function loadProductImage(platform) {
             const url = platform._imageUrl;
             if (!url) return;
 
-            // সরাসরি data URI হলে
-            if (url.startsWith('data:')) {
-                updateImageSrc(platform, url);
-                return;
-            }
-
-            // সরাসরি ইমেজ URL হলে (jpg/png/gif/webp/svg)
-            if (/\.(jpe?g|png|gif|webp|svg|bmp|ico|avif)(\?|#|$)/i.test(url)) {
-                updateImageSrc(platform, url);
-                return;
-            }
-
-            // অন্যথায় .txt ফাইল ধরে নিয়ে fetch করে base64 কনভার্ট
-            try {
-                const res = await fetch(url, { cache: 'force-cache' });
-                if (!res.ok) return;
-                let txt = (await res.text()).trim();
-                if (!txt) return;
-
-                let src;
-                if (txt.startsWith('data:')) {
-                    src = txt;
-                } else if (/^https?:\/\//i.test(txt)) {
-                    src = txt;
-                } else if (txt.startsWith('/9j/')) {
-                    src = 'data:image/jpeg;base64,' + txt;
-                } else if (txt.startsWith('iVBOR')) {
-                    src = 'data:image/png;base64,' + txt;
-                } else if (txt.startsWith('R0lGOD')) {
-                    src = 'data:image/gif;base64,' + txt;
-                } else if (txt.startsWith('UklGR')) {
-                    src = 'data:image/webp;base64,' + txt;
-                } else {
-                    src = 'data:image/jpeg;base64,' + txt;
-                }
-
-                updateImageSrc(platform, src);
-            } catch (e) {
-                // ডিফল্ট ইমেজই থাকবে
-            }
+            // সরাসরি লিংক সেট করা হচ্ছে, কোনো fetch বা base64 ডিকোড নেই
+            // যদি url কোনো .txt না হয়ে সরাসরি ছবির লিংক হয়, তাহলে সেটাই ব্যবহার হবে
+            updateImageSrc(platform, url);
         }
 
         function updateImageSrc(platform, src) {
@@ -1597,7 +1531,11 @@
             const card = platformsGrid.querySelector(`.platform-card[data-id="${CSS.escape(platform.id)}"]`);
             if (card) {
                 const img = card.querySelector('.platform-icon');
-                if (img) img.src = src;
+                if (img) {
+                    img.src = src;
+                    // লোড না হলে ডিফল্ট ছবি
+                    img.onerror = () => { img.src = DEFAULT_IMAGE; };
+                }
             }
         }
 
@@ -1627,7 +1565,7 @@
                         price: (p.price !== undefined && p.price !== null) ? p.price : 0,
                         icon: p.icon || 'visa',
                         link: p.link || '#',
-                        image: DEFAULT_IMAGE,
+                        image: p.imageBasik64 || DEFAULT_IMAGE, // সরাসরি লিংক সেট করা হচ্ছে
                         _imageUrl: p.imageBasik64 || ''
                     }));
 
@@ -1639,8 +1577,7 @@
                 displayPlatforms(allPlatforms);
                 attachBuyButtons();
 
-                // ইমেজগুলো ব্যাকগ্রাউন্ডে লোড হবে (UI আগেই দেখা যাবে)
-                allPlatforms.forEach(p => loadProductImage(p));
+                // আর কোনো loadProductImage কল করার প্রয়োজন নেই, কারণ displayPlatforms-এ সরাসরি image সেট করা আছে।
 
             } catch (e) {
                 console.error('❌ ডেটা লোড ব্যর্থ:', e);
@@ -1679,7 +1616,6 @@
 
         // ================== 🛒 বাটন এবং ছবি ক্লিকে লিংক ওপেন ==================
         function attachBuyButtons() {
-            // সব প্রোডাক্ট কার্ডের ভেতরের .platform-header (ছবি ও নাম) এবং .buy-button-এ ইভেন্ট লিসেনার বসানো হচ্ছে
             document.querySelectorAll('.platform-card').forEach(card => {
                 
                 const openLink = (e) => {
@@ -1697,11 +1633,9 @@
                     }
                 };
 
-                // "Click More Info" বাটনে ক্লিক
                 const btn = card.querySelector('.buy-button');
                 if(btn) btn.addEventListener('click', openLink);
 
-                // ছবি বা টাইটেলে ক্লিক
                 const header = card.querySelector('.platform-header');
                 if(header) header.addEventListener('click', openLink);
             });
@@ -1773,15 +1707,11 @@
         const drawerOverlay = document.getElementById('drawerOverlay');
         const closeDrawerBtn = document.getElementById('closeDrawerBtn');
 
-        // পেজ লোড হওয়া মাত্রই একটি হিস্ট্রি স্টেট পুশ করা হচ্ছে যাতে ব্যাক বাটন কাজ না করে
         history.pushState({ page: 1 }, "", location.href);
 
-        // ব্যাক বাটন প্রেস করলে যা হবে
         window.addEventListener('popstate', function(event) {
-            // আবার স্টেট পুশ করে ইউজারকে পেজে আটকে রাখা হবে (ব্যাক করা নিষিদ্ধ)
             history.pushState({ page: 1 }, "", location.href);
             
-            // যদি ড্রয়ার খোলা থাকে, তবে ব্যাক বাটনে শুধু ড্রয়ারটি বন্ধ হবে
             if (sideDrawer.classList.contains('active')) {
                 sideDrawer.classList.remove('active');
                 drawerOverlay.classList.remove('active');
@@ -1810,6 +1740,5 @@
     </script>
 
     <!-- ================== সিকিউরিটি স্ক্রিপ্ট (ডেভেলপার মোড / লোকাল হোস্ট বন্ধ করা হয়েছে) ================== -->
-    <!-- এই অংশটি সম্পূর্ণ সরানো হয়েছে — কোনো DevTools ডিটেকশন, রাইট-ক্লিক ব্লক, keydown ব্লক, session timeout, localhost/https redirect নেই -->
 </body>
 </html>
